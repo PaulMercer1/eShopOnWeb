@@ -5,5 +5,5 @@ namespace Microsoft.eShopWeb.Web.Interfaces;
 
 public interface ICatalogItemViewModelService
 {
-    Task UpdateCatalogItem(CatalogItemViewModel viewModel);
+    public Task UpdateCatalogItem(CatalogItemViewModel viewModel);
 }

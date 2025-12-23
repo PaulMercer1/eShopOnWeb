@@ -194,9 +194,7 @@ public class ManageController : Controller
     {
         var user = await _userManager.GetUserAsync(User) ?? throw new ApplicationException($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
         var model = new ExternalLoginsViewModel { CurrentLogins = await _userManager.GetLoginsAsync(user) };
-        model.OtherLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync())
-            .Where(auth => model.CurrentLogins.All(ul => auth.Name != ul.LoginProvider))
-            .ToList();
+        model.OtherLogins = [.. (await _signInManager.GetExternalAuthenticationSchemesAsync()).Where(auth => model.CurrentLogins.All(ul => auth.Name != ul.LoginProvider))];
         model.ShowRemoveButton = await _userManager.HasPasswordAsync(user) || model.CurrentLogins.Count > 1;
         model.StatusMessage = StatusMessage;
 
@@ -367,7 +365,7 @@ public class ManageController : Controller
         }
 
         var recoveryCodes = await _userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 10);
-        var model = new GenerateRecoveryCodesViewModel { RecoveryCodes = recoveryCodes.ToArray() };
+        var model = new GenerateRecoveryCodesViewModel { RecoveryCodes = [.. recoveryCodes] };
 
         _logger.LogInformation("User with ID {UserId} has generated new 2FA recovery codes.", user.Id);
 

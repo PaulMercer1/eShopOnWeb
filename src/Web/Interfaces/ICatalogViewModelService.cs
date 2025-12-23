@@ -7,7 +7,7 @@ namespace Microsoft.eShopWeb.Web.Services;
 
 public interface ICatalogViewModelService
 {
-    Task<CatalogIndexViewModel> GetCatalogItems(int pageIndex, int itemsPage, int? brandId, int? typeId);
-    Task<IEnumerable<SelectListItem>> GetBrands();
-    Task<IEnumerable<SelectListItem>> GetTypes();
+    public Task<CatalogIndexViewModel> GetCatalogItems(int pageIndex, int itemsPage, int? brandId, int? typeId);
+    public Task<IEnumerable<SelectListItem>> GetBrands();
+    public Task<IEnumerable<SelectListItem>> GetTypes();
 }

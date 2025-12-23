@@ -30,14 +30,14 @@ public class GetOrderDetailsHandler : IRequestHandler<GetOrderDetails, OrderView
         return new OrderViewModel
         {
             OrderDate = order.OrderDate,
-            OrderItems = order.OrderItems.Select(oi => new OrderItemViewModel
+            OrderItems = [.. order.OrderItems.Select(oi => new OrderItemViewModel
             {
                 PictureUrl = oi.ItemOrdered.PictureUri,
                 ProductId = oi.ItemOrdered.CatalogItemId,
                 ProductName = oi.ItemOrdered.ProductName,
                 UnitPrice = oi.UnitPrice,
                 Units = oi.Units
-            }).ToList(),
+            })],
             OrderNumber = order.Id,
             ShippingAddress = order.ShipToAddress,
             Total = order.Total()

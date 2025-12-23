@@ -51,15 +51,15 @@ public class CatalogViewModelService : ICatalogViewModelService
 
         var vm = new CatalogIndexViewModel()
         {
-            CatalogItems = itemsOnPage.Select(i => new CatalogItemViewModel()
+            CatalogItems = [.. itemsOnPage.Select(i => new CatalogItemViewModel()
             {
                 Id = i.Id,
                 Name = i.Name,
                 PictureUri = _uriComposer.ComposePicUri(i.PictureUri),
                 Price = i.Price
-            }).ToList(),
-            Brands = (await GetBrands()).ToList(),
-            Types = (await GetTypes()).ToList(),
+            })],
+            Brands = [.. (await GetBrands())],
+            Types = [.. (await GetTypes())],
             BrandFilterApplied = brandId ?? 0,
             TypesFilterApplied = typeId ?? 0,
             PaginationInfo = new PaginationInfoViewModel()

@@ -6,6 +6,6 @@ namespace BlazorShared.Interfaces;
 
 public interface ICatalogTypeService
 {
-    Task<List<CatalogType>> List();
-    Task<CatalogType> GetById(int id);
+    public Task<List<CatalogType>> List();
+    public Task<CatalogType> GetById(int id);
 }

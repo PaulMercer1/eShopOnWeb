@@ -143,7 +143,7 @@ public class Startup
         services.AddHealthChecks();
         services.Configure<ServiceConfig>(config =>
         {
-            config.Services = new List<ServiceDescriptor>(services);
+            config.Services = [.. services];
             config.Path = "/allservices";
         });
 

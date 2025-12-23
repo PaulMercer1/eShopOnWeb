@@ -4,5 +4,5 @@ namespace Microsoft.eShopWeb.ApplicationCore.Interfaces;
 
 public interface IFileSystem
 {
-    Task<bool> SavePicture(string pictureName, string pictureBase64);
+    public Task<bool> SavePicture(string pictureName, string pictureBase64);
 }

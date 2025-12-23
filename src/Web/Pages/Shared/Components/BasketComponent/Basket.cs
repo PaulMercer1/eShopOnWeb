@@ -23,8 +23,10 @@ public class Basket : ViewComponent
 
     public async Task<IViewComponentResult> InvokeAsync(string userName)
     {
-        var vm = new BasketComponentViewModel();
-        vm.ItemsCount = (await GetBasketViewModelAsync()).Items.Sum(i => i.Quantity);
+        var vm = new BasketComponentViewModel
+        {
+            ItemsCount = (await GetBasketViewModelAsync()).Items.Sum(i => i.Quantity)
+        };
         return View(vm);
     }
 

@@ -5,5 +5,5 @@ namespace Microsoft.eShopWeb.ApplicationCore.Interfaces;
 
 public interface IOrderRepository : IAsyncRepository<Order>
 {
-    Task<Order> GetByIdWithItemsAsync(int id);
+    public Task<Order> GetByIdWithItemsAsync(int id);
 }

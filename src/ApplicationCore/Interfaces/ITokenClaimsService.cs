@@ -4,5 +4,5 @@ namespace Microsoft.eShopWeb.ApplicationCore.Interfaces;
 
 public interface ITokenClaimsService
 {
-    Task<string> GetTokenAsync(string userName);
+    public Task<string> GetTokenAsync(string userName);
 }

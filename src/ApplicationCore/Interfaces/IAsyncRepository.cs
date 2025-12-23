@@ -7,13 +7,13 @@ namespace Microsoft.eShopWeb.ApplicationCore.Interfaces;
 
 public interface IAsyncRepository<T> where T : BaseEntity, IAggregateRoot
 {
-    Task<T> GetByIdAsync(int id);
-    Task<IReadOnlyList<T>> ListAllAsync();
-    Task<IReadOnlyList<T>> ListAsync(ISpecification<T> spec);
-    Task<T> AddAsync(T entity);
-    Task UpdateAsync(T entity);
-    Task DeleteAsync(T entity);
-    Task<int> CountAsync(ISpecification<T> spec);
-    Task<T> FirstAsync(ISpecification<T> spec);
-    Task<T> FirstOrDefaultAsync(ISpecification<T> spec);
+    public Task<T> GetByIdAsync(int id);
+    public Task<IReadOnlyList<T>> ListAllAsync();
+    public Task<IReadOnlyList<T>> ListAsync(ISpecification<T> spec);
+    public Task<T> AddAsync(T entity);
+    public Task UpdateAsync(T entity);
+    public Task DeleteAsync(T entity);
+    public Task<int> CountAsync(ISpecification<T> spec);
+    public Task<T> FirstAsync(ISpecification<T> spec);
+    public Task<T> FirstOrDefaultAsync(ISpecification<T> spec);
 }

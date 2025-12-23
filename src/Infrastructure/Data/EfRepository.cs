@@ -16,21 +16,21 @@ namespace Microsoft.eShopWeb.Infrastructure.Data;
 /// <typeparam name="T"></typeparam>
 public class EfRepository<T> : IAsyncRepository<T> where T : BaseEntity, IAggregateRoot
 {
-    protected readonly CatalogContext _dbContext;
+    protected CatalogContext DbContext { get; init; }
 
     public EfRepository(CatalogContext dbContext)
     {
-        _dbContext = dbContext;
+        DbContext = dbContext;
     }
 
     public virtual async Task<T> GetByIdAsync(int id)
     {
-        return await _dbContext.Set<T>().FindAsync(id);
+        return await DbContext.Set<T>().FindAsync(id);
     }
 
     public async Task<IReadOnlyList<T>> ListAllAsync()
     {
-        return await _dbContext.Set<T>().ToListAsync();
+        return await DbContext.Set<T>().ToListAsync();
     }
 
     public async Task<IReadOnlyList<T>> ListAsync(ISpecification<T> spec)
@@ -47,22 +47,22 @@ public class EfRepository<T> : IAsyncRepository<T> where T : BaseEntity, IAggreg
 
     public async Task<T> AddAsync(T entity)
     {
-        await _dbContext.Set<T>().AddAsync(entity);
-        await _dbContext.SaveChangesAsync();
+        await DbContext.Set<T>().AddAsync(entity);
+        await DbContext.SaveChangesAsync();
 
         return entity;
     }
 
     public async Task UpdateAsync(T entity)
     {
-        _dbContext.Entry(entity).State = EntityState.Modified;
-        await _dbContext.SaveChangesAsync();
+        DbContext.Entry(entity).State = EntityState.Modified;
+        await DbContext.SaveChangesAsync();
     }
 
     public async Task DeleteAsync(T entity)
     {
-        _dbContext.Set<T>().Remove(entity);
-        await _dbContext.SaveChangesAsync();
+        DbContext.Set<T>().Remove(entity);
+        await DbContext.SaveChangesAsync();
     }
 
     public async Task<T> FirstAsync(ISpecification<T> spec)
@@ -80,6 +80,6 @@ public class EfRepository<T> : IAsyncRepository<T> where T : BaseEntity, IAggreg
     private IQueryable<T> ApplySpecification(ISpecification<T> spec)
     {
         var evaluator = new SpecificationEvaluator<T>();
-        return evaluator.GetQuery(_dbContext.Set<T>().AsQueryable(), spec);
+        return evaluator.GetQuery(DbContext.Set<T>().AsQueryable(), spec);
     }
 }

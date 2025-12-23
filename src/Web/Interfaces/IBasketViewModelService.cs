@@ -5,5 +5,5 @@ namespace Microsoft.eShopWeb.Web.Interfaces;
 
 public interface IBasketViewModelService
 {
-    Task<BasketViewModel> GetOrCreateBasketForUser(string userName);
+    public Task<BasketViewModel> GetOrCreateBasketForUser(string userName);
 }

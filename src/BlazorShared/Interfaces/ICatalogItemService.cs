@@ -6,10 +6,10 @@ namespace BlazorShared.Interfaces;
 
 public interface ICatalogItemService
 {
-    Task<CatalogItem> Create(CreateCatalogItemRequest catalogItem);
-    Task<CatalogItem> Edit(CatalogItem catalogItem);
-    Task<string> Delete(int id);
-    Task<CatalogItem> GetById(int id);
-    Task<List<CatalogItem>> ListPaged(int pageSize);
-    Task<List<CatalogItem>> List();
+    public Task<CatalogItem> Create(CreateCatalogItemRequest catalogItem);
+    public Task<CatalogItem> Edit(CatalogItem catalogItem);
+    public Task<string> Delete(int id);
+    public Task<CatalogItem> GetById(int id);
+    public Task<List<CatalogItem>> ListPaged(int pageSize);
+    public Task<List<CatalogItem>> List();
 }
