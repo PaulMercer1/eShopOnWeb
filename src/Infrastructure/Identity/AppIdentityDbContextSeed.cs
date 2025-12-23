@@ -14,6 +14,6 @@ public class AppIdentityDbContextSeed
         var adminUserName = "admin@microsoft.com";
         var adminUser = new ApplicationUser { UserName = adminUserName, Email = adminUserName };
         await userManager.CreateAsync(adminUser, AuthorizationConstants.DEFAULT_PASSWORD);
-        adminUser = await userManager.FindByNameAsync(adminUserName);
+        _ = await userManager.FindByNameAsync(adminUserName);
     }
 }
